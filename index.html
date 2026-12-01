@@ -677,6 +677,15 @@
       border-radius: 6px;
       background: var(--ink);
     }
+    .demo-frame iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      display: block;
+      border: 0;
+      border-radius: 6px;
+      background: var(--ink);
+    }
 
     /* ─── education ─── */
     .edu-grid {
@@ -1310,9 +1319,11 @@
 
               <div>
                 <div class="demo-frame">
-                  <video controls muted playsinline preload="metadata" poster="major-compliance-poster.jpg" aria-label="MajorCompliance product walkthrough">
-                    <source src="major-compliance.mp4" type="video/mp4" />
-                  </video>
+                  <iframe src="https://www.youtube-nocookie.com/embed/qOEIT_T_36c?rel=0"
+                    title="MajorCompliance product walkthrough"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowfullscreen loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
                 <p class="phone-caption">
                   <span data-lang="en">Product walkthrough · August 2026</span>
