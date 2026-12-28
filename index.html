@@ -419,6 +419,8 @@
       font-size: 1rem;
       margin: 0 0 0.8rem;
     }
+    .org-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    .org-link:hover { color: var(--ink); }
     .tl-desc {
       font-size: 0.96rem;
       line-height: 1.65;
@@ -786,6 +788,34 @@
     }
 
     /* ─── honors ─── */
+    .honors-layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .service-photo { margin: 0; }
+    .service-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+    .service-photo figcaption { margin-top: 0.9rem; }
+    .service-photo-name {
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .honors-layout .honors-list { column-gap: 2.5rem; }
+    @media (max-width: 1000px) { .honors-layout .honors-list { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .honors-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .service-photo { width: 200px; margin: 0 auto; text-align: center; }
+    }
     .honors-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1209,7 +1239,7 @@
             <div class="tl-date">Jun 2025 — <span data-lang="en">Present</span><span data-lang="es" hidden>Presente</span></div>
             <div>
               <h3 class="tl-role"><span data-lang="en">Project Management Consultant</span><span data-lang="es" hidden>Consultor de Gestión de Proyectos</span></h3>
-              <p class="tl-org">Major Business Solutions, LLC</p>
+              <p class="tl-org"><a class="org-link" href="https://major-businesssolutions.com/" data-href-en="https://major-businesssolutions.com/" data-href-es="https://major-businesssolutions.com/es" target="_blank" rel="noopener">Major Business Solutions, LLC</a></p>
               <p class="tl-desc" data-lang="en">Leads end-to-end consulting for digital transformation initiatives, specializing in low-code solution architecture, mobile Power Apps Canvas applications integrated with Dataverse, and Power Automate workflow design. Current engagement: Cooperativa Hidroeléctrica de la Montaña, Puerto Rico.</p>
               <p class="tl-desc" data-lang="es" hidden>Dirige consultoría integral para iniciativas de transformación digital, especializándose en arquitectura de soluciones low-code, aplicaciones móviles Power Apps Canvas integradas con Dataverse y diseño de flujos de trabajo en Power Automate. Compromiso actual: Cooperativa Hidroeléctrica de la Montaña, Puerto Rico.</p>
             </div>
@@ -1218,10 +1248,10 @@
           <!-- Army Futures Command -->
           <div class="tl-item">
             <div class="tl-marker"></div>
-            <div class="tl-date">Jan 2021 — Aug 2022</div>
+            <div class="tl-date">Jan 2021 — Sep 2022</div>
             <div>
               <h3 class="tl-role"><span data-lang="en">IT Project Manager (Security)</span><span data-lang="es" hidden>Gerente de Proyectos de TI (Seguridad)</span></h3>
-              <p class="tl-org">Army Futures Command</p>
+              <p class="tl-org">Army Futures Command &nbsp;·&nbsp; <span data-lang="en">Department of the Army Civilian</span><span data-lang="es" hidden>Empleado Civil del Departamento del Ejército</span></p>
               <p class="tl-desc" data-lang="en">Directed the full lifecycle of a mission-critical IT infrastructure expansion, deploying DISA-compliant SIPR and NIPR networks to 300+ end users with 100% DoD security configuration compliance. Engineered a centralized Power BI &amp; SharePoint dashboard giving senior leadership real-time operational visibility.</p>
               <p class="tl-desc" data-lang="es" hidden>Dirigió el ciclo de vida completo de una expansión de infraestructura de TI de misión crítica, desplegando redes SIPR y NIPR compatibles con DISA para más de 300 usuarios finales con 100% de cumplimiento de configuración de seguridad del DoD. Diseñó un tablero centralizado de Power BI y SharePoint que brinda a los altos mandos visibilidad operativa en tiempo real.</p>
             </div>
@@ -1255,7 +1285,7 @@
           <!-- U.S. Army Command -->
           <div class="tl-item">
             <div class="tl-marker" style="border-color: var(--olive);"></div>
-            <div class="tl-date">1991 — 2020</div>
+            <div class="tl-date">1991 — 2014</div>
             <div>
               <h3 class="tl-role"><span data-lang="en">Major, U.S. Army &nbsp;·&nbsp; Commander &amp; Advisor</span><span data-lang="es" hidden>Mayor, Ejército de EE. UU. &nbsp;·&nbsp; Comandante y Asesor</span></h3>
               <p class="tl-org" style="color: var(--olive);"><span data-lang="en">Bosnia · Kuwait · Iraq · Fort Hood</span><span data-lang="es" hidden>Bosnia · Kuwait · Irak · Fort Hood</span></p>
@@ -1314,6 +1344,10 @@
                     <span class="outcome-chip"><strong>OSV.dev + NVD</strong> <span data-lang="en">CVE lookup</span><span data-lang="es" hidden>búsqueda de CVE</span></span>
                     <span class="outcome-chip"><strong>Render</strong> <span data-lang="en">HTTPS deploy</span><span data-lang="es" hidden>despliegue HTTPS</span></span>
                   </div>
+                </div>
+
+                <div class="project-links">
+                  <a href="https://majorcompliance.major-businesssolutions.com/welcome" target="_blank" rel="noopener" class="btn"><span data-lang="en">Visit MajorCompliance</span><span data-lang="es" hidden>Visitar MajorCompliance</span></a>
                 </div>
               </div>
 
@@ -1609,12 +1643,21 @@
             <span>05 — <span data-lang="en">Honors &amp; Decorations</span><span data-lang="es" hidden>Condecoraciones y Honores</span></span>
           </div>
           <h2 class="sect-title">
-            <span data-lang="en">Service recognized across <em>three decades</em>.</span>
-            <span data-lang="es" hidden>Servicio reconocido a lo largo de <em>tres décadas</em>.</span>
+            <span data-lang="en">Service recognized across <em>more than two decades</em>.</span>
+            <span data-lang="es" hidden>Servicio reconocido a lo largo de <em>más de dos décadas</em>.</span>
           </h2>
         </div>
 
-        <ul class="honors-list reveal reveal-delay-1">
+        <div class="honors-layout reveal reveal-delay-1">
+        <figure class="service-photo">
+          <img src="army-retirement.jpg" width="600" height="750" loading="lazy" alt="Major Santos H. Arroyo Claudio in Army dress uniform and beret at his retirement ceremony" />
+          <figcaption>
+            <span class="service-photo-name"><span data-lang="en">Major Santos H. Arroyo Claudio, U.S. Army, Retired</span><span data-lang="es" hidden>Mayor Santos H. Arroyo Claudio, Ejército de EE. UU., Retirado</span></span>
+            <span class="honor-note" data-lang="en">Retirement ceremony<br>Active duty 1991 to 2014</span>
+            <span class="honor-note" data-lang="es" hidden>Ceremonia de retiro<br>Servicio activo de 1991 a 2014</span>
+          </figcaption>
+        </figure>
+        <ul class="honors-list">
           <li class="honor">
             <span class="honor-num">i.</span>
             <span>
@@ -1671,6 +1714,7 @@
             </span>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -1833,6 +1877,14 @@
           <a href="https://github.com/sarroyoclaudio" target="_blank" rel="noopener" class="contact-cell">
             <div class="contact-label">GitHub</div>
             <div class="contact-value">/sarroyoclaudio <span class="arrow">→</span></div>
+          </a>
+          <a href="https://major-businesssolutions.com/" data-href-en="https://major-businesssolutions.com/" data-href-es="https://major-businesssolutions.com/es" target="_blank" rel="noopener" class="contact-cell">
+            <div class="contact-label"><span data-lang="en">Company</span><span data-lang="es" hidden>Empresa</span></div>
+            <div class="contact-value">Major Business Solutions <span class="arrow">→</span></div>
+          </a>
+          <a href="https://majorcompliance.major-businesssolutions.com/welcome" target="_blank" rel="noopener" class="contact-cell">
+            <div class="contact-label"><span data-lang="en">Product</span><span data-lang="es" hidden>Producto</span></div>
+            <div class="contact-value">MajorCompliance <span class="arrow">→</span></div>
           </a>
           <a href="Resume_Santos_Arroyo_2026.pdf" target="_blank" rel="noopener" class="contact-cell contact-cell-wide">
             <div class="contact-label"><span data-lang="en">Résumé · PDF</span><span data-lang="es" hidden>Currículum · PDF</span></div>
